@@ -1,0 +1,192 @@
+* {
+    font-family: "Inter", "Noto Sans", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    min-height: 0;
+    border: none;
+    border-radius: 0;
+}
+
+/* Transparent space around the floating panels */
+window#waybar {
+    background: transparent;
+    color: #FFFFFF;
+}
+
+window#waybar > box {
+    background: transparent;
+    padding: 3px 0;
+}
+
+/* Three dark, matte floating panels */
+#group-left,
+#window,
+#group-system {
+    background-color: #202F26;
+    border: 1px solid #3D5544;
+    border-radius: 11px;
+    box-shadow: 0 3px 9px rgba(0, 0, 0, 0.28);
+    margin: 3px 0;
+}
+
+/* LEFT: workspaces and scratchpad */
+#group-left {
+    padding: 3px 7px;
+}
+
+#workspaces {
+    background: #293B30;
+    border: 1px solid #405947;
+    border-radius: 8px;
+    padding: 2px 3px;
+}
+
+#workspaces button {
+    color: #FFFFFF;
+    background: transparent;
+    font-weight: 700;
+    padding: 0 11px;
+    margin: 2px;
+    border-radius: 6px;
+    transition: background 150ms ease;
+}
+
+#workspaces button:hover {
+    color: #FFFFFF;
+    background: #688767;
+}
+
+#workspaces button.active {
+    color: #FFFFFF;
+    background: #64845E;
+    border: 1px solid #91AB83;
+}
+
+#workspaces button.urgent {
+    color: #FFFFFF;
+    background: #A66F57;
+}
+
+#custom-scratchpad {
+    color: #FFFFFF;
+    background: #293B30;
+    border: 1px solid #405947;
+    border-radius: 8px;
+    font-weight: 700;
+    padding: 0 13px;
+    margin-left: 7px;
+}
+
+#custom-scratchpad:hover {
+    background: #688767;
+}
+
+/* CENTER: focused application */
+#window {
+    color: #FFFFFF;
+    background: #25382C;
+    padding: 0 22px;
+    font-weight: 700;
+}
+
+window#waybar.empty #window {
+    color: #B7C7B4;
+}
+
+/* RIGHT: system information */
+#group-system {
+    padding: 3px 7px;
+}
+
+#network,
+#pulseaudio,
+#cpu,
+#memory,
+#battery,
+#tray {
+    color: #FFFFFF;
+    background: #293B30;
+    border: 1px solid #405947;
+    border-radius: 8px;
+    font-weight: 700;
+    padding: 0 10px;
+    margin: 3px 2px;
+}
+
+#network:hover,
+#pulseaudio:hover,
+#cpu:hover,
+#memory:hover,
+#battery:hover,
+#tray:hover {
+    color: #FFFFFF;
+    background: #688767;
+    border-color: #91AB83;
+}
+
+/* Keep the warm gold clock */
+#clock {
+    color: #F0D9A0;
+    background: #5B6242;
+    border: 1px solid #827A50;
+    border-radius: 8px;
+    font-weight: 700;
+    padding: 0 12px;
+    margin: 3px 2px;
+}
+
+#clock:hover {
+    color: #FFFFFF;
+    background: #817A4E;
+}
+
+/* Battery and connection states */
+#battery.charging {
+    color: #C5E6B2;
+}
+
+#battery.warning {
+    color: #E9C77F;
+}
+
+#battery.critical {
+    color: #F0A18D;
+}
+
+#pulseaudio.muted {
+    color: #AAB8AA;
+}
+
+#network.disconnected {
+    color: #F0A18D;
+}
+
+/* Keep the warm terracotta power button */
+#custom-power {
+    color: #F5D5BC;
+    background: #795641;
+    border: 1px solid #A17A5C;
+    border-radius: 8px;
+    font-weight: 700;
+    padding: 0 13px;
+    margin: 3px 2px 3px 6px;
+}
+
+#custom-power:hover {
+    color: #FFFFFF;
+    background: #AD7956;
+    border-color: #D2A17A;
+}
+
+/* Tooltips */
+tooltip {
+    background: #202F26;
+    color: #FFFFFF;
+    border: 1px solid #617B60;
+    border-radius: 8px;
+}
+
+tooltip label {
+    color: #FFFFFF;
+    padding: 5px;
+}

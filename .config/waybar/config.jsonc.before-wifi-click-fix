@@ -1,0 +1,117 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 52,
+  "margin-top": 8,
+  "margin-left": 12,
+  "margin-right": 12,
+  "spacing": 10,
+  "exclusive": true,
+  "fixed-center": true,
+
+  "modules-left": [
+    "group/left"
+  ],
+
+  "modules-center": [
+    "hyprland/window"
+  ],
+
+  "modules-right": [
+    "group/system"
+  ],
+
+  "group/left": {
+    "orientation": "horizontal",
+    "modules": [
+      "hyprland/workspaces",
+      "custom/scratchpad"
+    ]
+  },
+
+  "hyprland/workspaces": {
+    "format": "{name}",
+    "on-click": "activate",
+    "disable-scroll": true,
+    "all-outputs": false
+  },
+
+  "custom/scratchpad": {
+    "format": "\uf2d2",
+    "tooltip": true,
+    "tooltip-format": "Toggle scratchpad",
+    "on-click": "hyprctl dispatch togglespecialworkspace scratchpad"
+  },
+
+  "hyprland/window": {
+    "format": "{}",
+    "max-length": 45,
+    "separate-outputs": true
+  },
+
+  "group/system": {
+    "orientation": "horizontal",
+    "modules": [
+      "network",
+      "pulseaudio",
+      "cpu",
+      "memory",
+      "battery",
+      "clock",
+      "tray",
+      "custom/power"
+    ]
+  },
+
+  "network": {
+    "format-wifi": "\uf1eb  {essid}",
+    "format-ethernet": "\uf108  Wired",
+    "format-disconnected": "\uf6a9  Offline",
+    "tooltip": true
+  },
+
+  "pulseaudio": {
+    "format": "\uf028  {volume}%",
+    "format-muted": "\uf026  Muted",
+    "on-click": "pavucontrol",
+    "tooltip": true
+  },
+
+  "cpu": {
+    "format": "\uf2db  {usage}%",
+    "interval": 3,
+    "tooltip": true
+  },
+
+  "memory": {
+    "format": "\uf538  {percentage}%",
+    "interval": 5,
+    "tooltip": true
+  },
+
+  "battery": {
+    "format": "\uf240  {capacity}%",
+    "format-charging": "\uf0e7  {capacity}%",
+    "format-full": "\uf240  Full",
+    "tooltip": true
+  },
+
+  "clock": {
+    "format": "\uf017  {:%a %b %d  %I:%M %p}",
+    "tooltip": true,
+    "tooltip-format": "{:%A, %B %d, %Y}"
+  },
+
+  "tray": {
+    "icon-size": 16,
+    "spacing": 8
+  },
+
+  "custom/power": {
+    "format": "\uf011",
+    "tooltip": true,
+    "tooltip-format": "Left-click: Lock | Right-click: Power options",
+    "on-click": "hyprlock",
+    "on-click-right": "~/.config/waybar/power-menu.sh"
+  }
+}
