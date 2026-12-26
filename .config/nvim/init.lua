@@ -1,5 +1,8 @@
 require("config.lazy")
 
+-- LSPs --
+vim.lsp.enable('clangd')
+
 -- Keybindings --
 vim.g.mapleader = " "
 local builtin = require('telescope.builtin')
@@ -13,6 +16,22 @@ vim.keymap.set('n', '<leader>fh', builtin.help_tags,
     { desc = 'Telescope help tags' })
 vim.keymap.set('n', '<leader>e', vim.cmd.Ex, 
     { desc = 'Open file explorer'})
+
+vim.keymap.set("n", "gd", vim.lsp.buf.definition, {
+    desc = "Go to Definition",
+})
+
+vim.keymap.set("n", "gD", vim.lsp.buf.declaration, {
+    desc = "Go to Declaration",
+})
+
+vim.keymap.set("n", "gr", vim.lsp.buf.references, {
+    desc = "Find References",
+})
+
+vim.keymap.set("n", "gi", vim.lsp.buf.implementation, {
+    desc = "Go to Implementation",
+})
 
 -- Vim Options --
 vim.opt.tabstop=4
